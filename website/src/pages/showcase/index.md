@@ -150,7 +150,13 @@ page on GitHub and submit a pull request.
 
   Web editor for the Sonicware Liven XFM groovebox.
 
+* ### [WMCC Controller](https://buddha.rocks/tools/wmcc)
+  Created by: **Massimo Cavallo**
 
+  WMCC is a versatile MIDI controller that can interface with any device accepting CC commands. It is suitable for use in any setting or situation.
+  It features 128 knobs (CC values ​​from 0 to 127) distributed across 8 selectable MIDI channels, which can be configured for read-only operation.
+  It includes editable descriptive labels and retains your selection state upon reopening. An essential tool for anyone involved in making music.
+  
 ## Components & Languages
 
 * ### [FAUST](https://faust.grame.fr/)
