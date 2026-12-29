@@ -1277,9 +1277,9 @@ describe("InputChannel Object", function() {
       channel.octaveOffset = 1;
 
       let notes = [
-        {identifier: "C-4", number: 0},
-        {identifier: "C1", number: 60},
-        {identifier: "G6", number: 127}
+        {identifier: "C2", number: 0},
+        {identifier: "C7", number: 60},
+        {identifier: "G12", number: 127}
       ];
 
       channel.addListener(event, assert);
@@ -1297,10 +1297,40 @@ describe("InputChannel Object", function() {
 
         notes.forEach(note => {
           expect(channel.getNoteState(new Note(note.identifier))).to.equal(true);
+          expect(channel.getNoteState(note.identifier)).to.equal(true);
+          expect(channel.getNoteState(note.number)).to.equal(true);
         });
 
         done();
 
+      }
+
+    });
+
+    it("should return true for the note reported in 'noteon' event (with octaveOffset)", function (done) {
+
+      // Arrange
+      let channel = WEBMIDI_INPUT.channels[1];
+      let status = 0x90;
+      let velocity = 127;
+      let number = 60;
+
+      WebMidi.octaveOffset = 0;
+      WEBMIDI_INPUT.octaveOffset = 0;
+      channel.octaveOffset = -1;
+
+      channel.addListener("noteon", assert);
+
+      // Act
+      VIRTUAL_INPUT.PORT.sendMessage([status, number, velocity]);
+
+      // Assert
+      function assert(e) {
+        expect(e.note.identifier).to.equal("C3");
+        expect(channel.getNoteState(e.note)).to.equal(true);
+        expect(channel.getNoteState(e.note.identifier)).to.equal(true);
+        expect(channel.getNoteState("C4")).to.equal(false);
+        done();
       }
 
     });

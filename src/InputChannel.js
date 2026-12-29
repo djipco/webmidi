@@ -2937,9 +2937,11 @@ export class InputChannel extends EventEmitter {
     // If it's a note object, we simply use the identifier
     if (note instanceof Note) note = note.identifier;
 
+    // Incoming notes are reported with the octave offset added (e.g. with an offset of -1, MIDI
+    // note 60 is reported as C3), so the offset must be removed to get back to the MIDI number.
     const number = Utilities.guessNoteNumber(
       note,
-      WebMidi.octaveOffset + this.input.octaveOffset + this.octaveOffset
+      -(WebMidi.octaveOffset + this.input.octaveOffset + this.octaveOffset)
     );
 
     return this.notesState[number];
